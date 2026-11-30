@@ -134,6 +134,90 @@ main {
 }
 
 /* ==========================================================================
+   INVENTORY CONTROLS & SORTING
+   ========================================================================== */
+
+.inventory-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--clr-neutral-200);
+}
+
+.inventory-controls__heading h2 {
+    font-size: var(--fs-xl);
+    color: var(--clr-primary-900);
+    margin-bottom: 0.25rem;
+}
+
+.inventory-controls__heading p {
+    color: var(--clr-primary-700);
+    font-size: var(--fs-sm);
+    margin: 0;
+}
+
+.sort-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.sort-form label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--clr-primary-800);
+}
+
+.sort-form select {
+    padding: 0.7rem 2rem 0.7rem 0.75rem;
+    border: 1px solid var(--clr-neutral-200);
+    border-radius: var(--radius-sm);
+    background-color: white;
+    color: var(--clr-primary-900);
+    font-family: var(--ff-base);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+}
+
+.sort-form button {
+    padding: 0.7rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--clr-accent-600);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.sort-form button:hover,
+.sort-form button:focus-visible {
+    background-color: var(--clr-accent-hover);
+}
+
+@media (max-width: 600px) {
+    .inventory-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sort-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sort-form select,
+    .sort-form button {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
    5. FUTURE INVENTORY GRID & CAR CARDS
    ========================================================================== */
 .car-grid {

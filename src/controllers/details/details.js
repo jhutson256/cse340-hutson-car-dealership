@@ -11,7 +11,7 @@ const carDetailPage = async (req, res, next) => {
             return next(err);
         }
 
-        res.render('cars/details', {
+        res.render('details', {
             title: `${car.year} ${car.make} ${car.model}`,
             car
         });

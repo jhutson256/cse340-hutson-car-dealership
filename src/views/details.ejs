@@ -1,0 +1,252 @@
+<%- include('partials/header.ejs') %>
+
+<main class="vehicle-details">
+
+    <section class="vehicle-heading">
+        <p class="vehicle-condition"><%= car.condition %></p>
+
+        <h1>
+            <%= car.year %> <%= car.make %> <%= car.model %>
+            <%= car.trim %>
+        </h1>
+
+        <p class="vehicle-stock">
+            Stock Number: <%= car.stockNumber %>
+        </p>
+    </section>
+
+    <section class="vehicle-images">
+        <% if (car.images && car.images.length > 0) { %>
+            <% car.images.forEach(image => { %>
+                <img
+                    src="<%= image %>"
+                    alt="<%= car.year %> <%= car.make %> <%= car.model %>"
+                >
+            <% }) %>
+        <% } else { %>
+            <img
+                src="/images/default-car.jpg"
+                alt="Vehicle image unavailable"
+            >
+        <% } %>
+    </section>
+
+    <section class="vehicle-overview">
+
+        <div class="vehicle-price">
+            <h2>
+                $<%= car.price.toLocaleString('en-US') %>
+            </h2>
+
+            <% if (car.originalMsrp) { %>
+                <p>
+                    Original MSRP:
+                    $<%= car.originalMsrp.toLocaleString('en-US') %>
+                </p>
+            <% } %>
+        </div>
+
+        <div class="vehicle-basic-info">
+            <h2>Vehicle Overview</h2>
+
+            <ul>
+                <li>
+                    <strong>Mileage:</strong>
+                    <%= car.mileage != null
+                        ? car.mileage.toLocaleString('en-US') + ' miles'
+                        : 'Not listed' %>
+                </li>
+
+                <li>
+                    <strong>Body Style:</strong>
+                    <%= car.bodyStyle || 'Not listed' %>
+                </li>
+
+                <li>
+                    <strong>Exterior Color:</strong>
+                    <%= car.exteriorColor || 'Not listed' %>
+                </li>
+
+                <li>
+                    <strong>Interior Color:</strong>
+                    <%= car.interiorColor || 'Not listed' %>
+                </li>
+
+                <li>
+                    <strong>Transmission:</strong>
+                    <%= car.transmission || 'Not listed' %>
+                </li>
+
+                <li>
+                    <strong>Drivetrain:</strong>
+                    <%= car.drivetrain || 'Not listed' %>
+                </li>
+
+                <li>
+                    <strong>Fuel Type:</strong>
+                    <%= car.fuelType || 'Not listed' %>
+                </li>
+
+                <li>
+                    <strong>Engine:</strong>
+                    <%= car.engine || 'Not listed' %>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="vehicle-description">
+        <h2>Vehicle Description</h2>
+
+        <p>
+            <%= car.description || 'No description is currently available.' %>
+        </p>
+    </section>
+
+    <% if (car.highlights && car.highlights.length > 0) { %>
+        <section class="vehicle-highlights">
+            <h2>Vehicle Highlights</h2>
+
+            <ul>
+                <% car.highlights.forEach(highlight => { %>
+                    <li><%= highlight %></li>
+                <% }) %>
+            </ul>
+        </section>
+    <% } %>
+
+    <section class="vehicle-performance">
+        <h2>Performance</h2>
+
+        <ul>
+            <li>
+                <strong>Horsepower:</strong>
+                <%= car.horsepower || 'Not listed' %>
+            </li>
+
+            <li>
+                <strong>Torque:</strong>
+                <%= car.torque || 'Not listed' %>
+                <% if (car.torque) { %> lb-ft <% } %>
+            </li>
+
+            <li>
+                <strong>City MPG:</strong>
+                <%= car.mpgCity || 'Not listed' %>
+            </li>
+
+            <li>
+                <strong>Highway MPG:</strong>
+                <%= car.mpgHighway || 'Not listed' %>
+            </li>
+
+            <li>
+                <strong>Combined MPG:</strong>
+                <%= car.mpgCombined || 'Not listed' %>
+            </li>
+
+            <% if (car.batteryRange) { %>
+                <li>
+                    <strong>Electric Range:</strong>
+                    <%= car.batteryRange %> miles
+                </li>
+            <% } %>
+        </ul>
+    </section>
+
+    <% if (car.features && Object.keys(car.features).length > 0) { %>
+        <section class="vehicle-features">
+            <h2>Vehicle Features</h2>
+
+            <% Object.entries(car.features).forEach(([category, features]) => { %>
+                <div class="feature-category">
+                    <h3><%= category %></h3>
+
+                    <% if (Array.isArray(features)) { %>
+                        <ul>
+                            <% features.forEach(feature => { %>
+                                <li><%= feature %></li>
+                            <% }) %>
+                        </ul>
+                    <% } else { %>
+                        <p><%= features %></p>
+                    <% } %>
+                </div>
+            <% }) %>
+        </section>
+    <% } %>
+
+    <% if (car.specifications && Object.keys(car.specifications).length > 0) { %>
+        <section class="vehicle-specifications">
+            <h2>Vehicle Specifications</h2>
+
+            <%
+                const flattenSpecifications = (obj, results = []) => {
+                    Object.entries(obj).forEach(([key, value]) => {
+                        if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+                            flattenSpecifications(value, results);
+                        } else {
+                            results.push({ key, value });
+                        }
+                    });
+
+                    return results;
+                };
+
+                const specificationList = flattenSpecifications(car.specifications);
+
+                const formatLabel = (label) => {
+                    return label
+                        .replace(/_/g, ' ')
+                        .replace(/\b\w/g, char => char.toUpperCase());
+                };
+            %>
+
+            <div class="specifications-grid">
+                <% specificationList.forEach(spec => { %>
+                    <div class="specification-item">
+                        <h3><%= formatLabel(spec.key) %></h3>
+                        <p><%= spec.value ?? 'Not listed' %></p>
+                    </div>
+                <% }) %>
+            </div>
+        </section>
+    <% } %>
+
+    <% if (car.conditionReport) { %>
+        <section class="vehicle-condition-report">
+            <h2>Condition Report</h2>
+            <p><%= car.conditionReport %></p>
+        </section>
+    <% } %>
+
+    <% if (car.warranty) { %>
+        <section class="vehicle-warranty">
+            <h2>Warranty Information</h2>
+            <p><%= car.warranty %></p>
+        </section>
+    <% } %>
+
+    <section class="vehicle-availability">
+        <h2>Availability</h2>
+
+        <p>
+            <strong>Status:</strong>
+            <%= car.availabilityStatus %>
+        </p>
+
+        <% if (car.location) { %>
+            <p>
+                <strong>Location:</strong>
+                <%= car.location %>
+            </p>
+        <% } %>
+    </section>
+
+    <section class="back-to-inventory">
+        <a href="/">Back to Inventory</a>
+    </section>
+
+</main>
+
+<%- include('partials/footer.ejs') %>
