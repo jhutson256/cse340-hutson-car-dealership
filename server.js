@@ -1,6 +1,7 @@
 import 'dotenv/config'; 
 import routes from './src/controllers/routes.js';
 import { setupDatabase, testConnection } from './src/models/setup.js';
+import { addLocalVariables } from './src/middleware/global.js';
 import express from 'express';
 
 const app = express();
@@ -8,6 +9,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.static('public'));
+
+app.use(addLocalVariables);
 
 app.set('views', './src/views');
 

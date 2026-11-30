@@ -3,6 +3,52 @@
 <main>
     <h1><%= title %></h1>
     <p>Welcome to our vehicle inventory!</p>
+    <section class="inventory-controls">
+        <div class="inventory-controls__heading">
+            <h2>Available Vehicles</h2>
+            <p>Find the right vehicle for you.</p>
+        </div>
+
+        <form action="/" method="GET" class="sort-form">
+            <label for="sort">Sort By:</label>
+
+            <select name="sort" id="sort">
+                <option value="newest" <%= currentSort === 'newest' ? 'selected' : '' %>>
+                    Newest Arrivals
+                </option>
+
+                <option value="oldest" <%= currentSort === 'oldest' ? 'selected' : '' %>>
+                    Oldest Arrivals
+                </option>
+
+                <option value="priceLow" <%= currentSort === 'priceLow' ? 'selected' : '' %>>
+                    Price: Low to High
+                </option>
+
+                <option value="priceHigh" <%= currentSort === 'priceHigh' ? 'selected' : '' %>>
+                    Price: High to Low
+                </option>
+
+                <option value="mileageLow" <%= currentSort === 'mileageLow' ? 'selected' : '' %>>
+                    Mileage: Low to High
+                </option>
+
+                <option value="mileageHigh" <%= currentSort === 'mileageHigh' ? 'selected' : '' %>>
+                    Mileage: High to Low
+                </option>
+
+                <option value="year" <%= currentSort === 'year' ? 'selected' : '' %>>
+                    Model Year: Newest First
+                </option>
+
+                <option value="make" <%= currentSort === 'make' ? 'selected' : '' %>>
+                    Make: A to Z
+                </option>
+            </select>
+
+            <button type="submit">Apply Sort</button>
+        </form>
+    </section>
     <section class="car-grid">
         <% cars.forEach(car => { %>
             <div class="car-card-wrapper">
