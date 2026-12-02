@@ -12,6 +12,7 @@ const setupDatabase = async () => {
         const result = await db.query(
             "SELECT EXISTS (SELECT 1 FROM faculty LIMIT 1) as has_data"
         );
+        
         hasData = result.rows[0]?.has_data || false;
     } catch (error) {
         hasData = false;
