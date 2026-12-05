@@ -1,0 +1,442 @@
+/* =========================================
+   Shared Form Styles
+========================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label,
+main form label {
+    color: var(--clr-primary-900, #0f172a);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea,
+main form input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--clr-primary-900, #0f172a);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+main form input:focus {
+    outline: none;
+    border-color: var(--clr-accent-600, #2563eb);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group input:invalid:not(:placeholder-shown),
+.form-group textarea:invalid:not(:placeholder-shown) {
+    border-color: #dc2626;
+}
+
+.form-group .help-text {
+    color: var(--clr-primary-700, #334155);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   Shared Form Buttons
+========================================= */
+
+.contact-form button,
+.login-form button,
+.registration-form button,
+main form[action*="/edit"] button {
+    display: inline-block;
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--clr-accent-600, #2563eb);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-form button:hover,
+.login-form button:hover,
+.registration-form button:hover,
+main form[action*="/edit"] button:hover {
+    background-color: var(--clr-accent-hover, #1d4ed8);
+    transform: translateY(-2px);
+}
+
+.contact-form button:focus-visible,
+.login-form button:focus-visible,
+.registration-form button:focus-visible,
+main form[action*="/edit"] button:focus-visible {
+    outline: 3px solid var(--clr-accent-500, #3b82f6);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   Contact Page
+========================================= */
+
+main:has(.contact-form) {
+    width: min(100% - 2rem, 750px);
+    margin: 3rem auto;
+}
+
+main:has(.contact-form) > h1 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 0.75rem;
+}
+
+main:has(.contact-form) > p {
+    color: var(--clr-primary-700, #334155);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.contact-form {
+    padding: 2rem;
+    background-color: #fff;
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+
+/* =========================================
+   Contact Submissions Page
+========================================= */
+
+main:has(.contact-responses) {
+    width: min(100% - 2rem, 1000px);
+    margin: 3rem auto;
+}
+
+main:has(.contact-responses) > h1 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 2rem;
+}
+
+.contact-responses {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.response-item {
+    padding: 1.5rem;
+    background-color: #fff;
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-left: 4px solid var(--clr-accent-600, #2563eb);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.response-subject {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.response-message {
+    color: var(--clr-primary-700, #334155);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 1rem;
+}
+
+.response-date {
+    color: #64748b;
+    font-size: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--clr-neutral-200, #e2e8f0);
+}
+
+.no-responses {
+    padding: 2rem;
+    background-color: var(--clr-neutral-100, #f8fafc);
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 10px;
+    color: var(--clr-primary-700, #334155);
+    text-align: center;
+}
+
+
+/* =========================================
+   Login Page
+========================================= */
+
+main:has(.login-form) {
+    width: min(100% - 2rem, 500px);
+    margin: 3rem auto;
+}
+
+main:has(.login-form) > h1 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    margin-bottom: 0.75rem;
+}
+
+main:has(.login-form) > p {
+    color: var(--clr-primary-700, #334155);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.login-form {
+    padding: 2rem;
+    background-color: #fff;
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.login-form .form-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.login-form .form-footer p {
+    color: var(--clr-primary-700, #334155);
+    font-size: 0.9rem;
+}
+
+.login-form a,
+main:has(.login-form) > p a {
+    color: var(--clr-accent-600, #2563eb);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-form a:hover,
+main:has(.login-form) > p a:hover {
+    color: var(--clr-accent-hover, #1d4ed8);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   Registration Page
+========================================= */
+
+main:has(.registration-form) {
+    width: min(100% - 2rem, 600px);
+    margin: 3rem auto;
+}
+
+main:has(.registration-form) > h1 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    margin-bottom: 0.75rem;
+}
+
+main:has(.registration-form) > p {
+    color: var(--clr-primary-700, #334155);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.registration-form {
+    padding: 2rem;
+    background-color: #fff;
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+
+/* =========================================
+   Edit Account Page
+========================================= */
+
+main:has(form[action*="/edit"]) {
+    width: min(100% - 2rem, 600px);
+    margin: 3rem auto;
+}
+
+main:has(form[action*="/edit"]) > h1 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    margin-bottom: 2rem;
+}
+
+main form[action*="/edit"] {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 2rem;
+    background-color: #fff;
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+main form[action*="/edit"] > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+main form[action*="/edit"] > a {
+    color: var(--clr-accent-600, #2563eb);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+main form[action*="/edit"] > a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   User List Page
+========================================= */
+
+main:has(.users-list) {
+    width: min(100% - 2rem, 1100px);
+    margin: 3rem auto;
+}
+
+main:has(.users-list) > h1 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 2rem;
+}
+
+.users-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.user-card {
+    padding: 1.5rem;
+    background-color: #fff;
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.user-card h3 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.user-card > p {
+    color: var(--clr-primary-700, #334155);
+    overflow-wrap: anywhere;
+    margin-bottom: 1.25rem;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--clr-neutral-200, #e2e8f0);
+}
+
+.user-actions a,
+.user-actions button {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--clr-accent-600, #2563eb);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.user-actions a:hover,
+.user-actions button:hover {
+    background-color: var(--clr-accent-hover, #1d4ed8);
+}
+
+.user-actions button {
+    background-color: #dc2626;
+}
+
+.user-actions button:hover {
+    background-color: #b91c1c;
+}
+
+.no-users {
+    padding: 2rem;
+    background-color: var(--clr-neutral-100, #f8fafc);
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 10px;
+    color: var(--clr-primary-700, #334155);
+    text-align: center;
+}
+
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 600px) {
+    main:has(.contact-form),
+    main:has(.contact-responses),
+    main:has(.login-form),
+    main:has(.registration-form),
+    main:has(form[action*="/edit"]),
+    main:has(.users-list) {
+        width: min(100% - 1.5rem, 1100px);
+        margin: 1.5rem auto;
+    }
+
+    .contact-form,
+    .login-form,
+    .registration-form,
+    main form[action*="/edit"] {
+        padding: 1.25rem;
+    }
+
+    .users-list {
+        grid-template-columns: 1fr;
+    }
+
+    .response-item {
+        padding: 1.25rem;
+    }
+}
