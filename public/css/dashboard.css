@@ -1,0 +1,315 @@
+/* =========================================
+   Dashboard Layout
+========================================= */
+
+.dashboard {
+    width: min(100% - 2rem, 1100px);
+    margin: 3rem auto;
+    padding: 2rem;
+}
+
+/* Dashboard Header */
+
+.dashboard > h1 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 0.75rem;
+}
+
+.dashboard > p {
+    color: var(--clr-primary-700, #334155);
+    line-height: 1.7;
+    max-width: 700px;
+    margin-bottom: 2.5rem;
+}
+
+
+/* =========================================
+   User Information Card
+========================================= */
+
+.user-info {
+    background-color: var(--clr-white, #fff);
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.user-info h2 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--clr-neutral-200, #e2e8f0);
+}
+
+.user-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--clr-neutral-200, #e2e8f0);
+}
+
+.user-detail:last-child {
+    border-bottom: none;
+}
+
+.user-detail .label {
+    color: var(--clr-primary-700, #334155);
+    font-weight: 600;
+}
+
+.user-detail .value {
+    color: var(--clr-primary-900, #0f172a);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   Session Debug Information
+========================================= */
+
+.session-debug {
+    background-color: var(--clr-neutral-100, #f8fafc);
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.session-debug h3 {
+    color: var(--clr-primary-900, #0f172a);
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.session-debug > p {
+    color: var(--clr-primary-700, #334155);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.session-debug pre {
+    background-color: var(--clr-primary-900, #0f172a);
+    color: #e2e8f0;
+    padding: 1.25rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.session-debug strong {
+    color: #dc2626;
+}
+
+
+/* =========================================
+   Dashboard Actions
+========================================= */
+
+.dashboard-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.logout-button {
+    display: inline-block;
+    background-color: var(--clr-accent-600, #2563eb);
+    color: var(--clr-white, #fff);
+    padding: 0.85rem 1.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.logout-button:hover {
+    background-color: var(--clr-accent-hover, #1d4ed8);
+    transform: translateY(-2px);
+}
+
+.logout-button:focus-visible {
+    outline: 3px solid var(--clr-accent-500, #3b82f6);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   Future: Dashboard Sections
+   Useful for owner and employee dashboards
+========================================= */
+
+.dashboard-section {
+    background-color: var(--clr-white, #fff);
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.dashboard-section h2 {
+    color: var(--clr-primary-900, #0f172a);
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-section__description {
+    color: var(--clr-primary-700, #334155);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+
+/* Management Cards */
+
+.management-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+.management-card {
+    background-color: var(--clr-neutral-100, #f8fafc);
+    border: 1px solid var(--clr-neutral-200, #e2e8f0);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.management-card h3 {
+    color: var(--clr-primary-900, #0f172a);
+    margin-bottom: 0.5rem;
+}
+
+.management-card p {
+    color: var(--clr-primary-700, #334155);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+
+/* Management Action Buttons */
+
+.dashboard-button {
+    display: inline-block;
+    background-color: var(--clr-accent-600, #2563eb);
+    color: var(--clr-white, #fff);
+    padding: 0.7rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dashboard-button:hover {
+    background-color: var(--clr-accent-hover, #1d4ed8);
+}
+
+.dashboard-button--secondary {
+    background-color: var(--clr-primary-800, #1e293b);
+}
+
+.dashboard-button--secondary:hover {
+    background-color: var(--clr-primary-700, #334155);
+}
+
+.dashboard-button--danger {
+    background-color: #dc2626;
+}
+
+.dashboard-button--danger:hover {
+    background-color: #b91c1c;
+}
+
+
+/* =========================================
+   Future: Employee and User Management
+========================================= */
+
+.management-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.management-table th,
+.management-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--clr-neutral-200, #e2e8f0);
+}
+
+.management-table th {
+    background-color: var(--clr-neutral-100, #f8fafc);
+    color: var(--clr-primary-900, #0f172a);
+    font-weight: 600;
+}
+
+.management-table td {
+    color: var(--clr-primary-700, #334155);
+}
+
+.management-table tr:hover td {
+    background-color: var(--clr-neutral-100, #f8fafc);
+}
+
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 600px) {
+    .dashboard {
+        width: min(100% - 1.5rem, 1100px);
+        margin: 1.5rem auto;
+        padding: 0.5rem;
+    }
+
+    .user-info,
+    .dashboard-section {
+        padding: 1.25rem;
+    }
+
+    .user-detail {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .user-detail .value {
+        text-align: left;
+    }
+
+    .session-debug {
+        padding: 1rem;
+    }
+
+    .dashboard-actions {
+        justify-content: stretch;
+    }
+
+    .logout-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .management-table th,
+    .management-table td {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+}

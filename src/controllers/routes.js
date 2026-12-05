@@ -14,6 +14,16 @@ router.use('/cars', (req, res, next) => {
     next();
 });
 
+router.use('/dashboard', (req, res, next) => {
+    res.addStyle('<link rel="stylesheet" href="/css/dashboard.css">');
+    next();
+});
+
+router.use(['/contact', '/login', '/register'], (req, res, next) => {
+    res.addStyle('<link rel="stylesheet" href="/css/forms.css">');
+    next();
+});
+
 router.get('/', homePage);
 router.get('/cars/:carSlug', carDetailPage);
 
