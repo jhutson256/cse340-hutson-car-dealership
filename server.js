@@ -17,10 +17,8 @@ const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || 'production';
 
 const app = express();
 
-// Initialize PostgreSQL session store
 const pgSession = connectPgSimple(session);
 
-// Configure session middleware
 app.use(session({
     store: new pgSession({
         conObject: {
@@ -39,7 +37,6 @@ app.use(session({
     }
 }));
 
-// Start automatic session cleanup
 startSessionCleanup();
 
 app.use(express.static(path.join(__dirname, 'public')));
@@ -79,7 +76,6 @@ app.use((err, req, res, next) => {
     try {
         res.status(status).render(`errors/${template}`, context);
     } catch (renderErr) {
-        // If rendering fails, send a simple error page instead
         if (!res.headersSent) {
             res.status(status).send(`<h1>Error ${status}</h1><p>An error occurred.</p>`);
         }

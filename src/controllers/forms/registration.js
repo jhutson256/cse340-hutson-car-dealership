@@ -14,20 +14,13 @@ import { registrationValidation, updateAccountValidation } from '../../middlewar
 
 const router = Router();
 
-/**
- * Display the registration form page.
- */
 const showRegistrationForm = (req, res) => {
     res.render('forms/registration/form', {
         title: 'User Registration'
     });
 };
 
-/**
- * Handle user registration with validation and password hashing.
- */
 const processRegistration = async (req, res) => {
-    // Check for validation errors
     const errors = validationResult(req);
 
     if (!errors.isEmpty()) {
@@ -37,11 +30,9 @@ const processRegistration = async (req, res) => {
         return res.redirect('/register');
     }
 
-    // Extract validated data from request body
     const { name, email, password } = req.body
 
     try {
-        // Check if email already exists in database
         let existingEmail = await emailExists(email);
 
         if (existingEmail) {
@@ -49,15 +40,14 @@ const processRegistration = async (req, res) => {
             return res.redirect('/register');
         }
 
-        // Hash the password before saving to database
         let hashedPassword = await bcrypt.hash(password, 10);
 
-        // Save user to database with hashed password
         await saveUser(name, email, hashedPassword);
 
-        req.flash('User saved successfully');
-        // NOTE: Later when we add authentication, we'll change this to require login first
+        req.flash('success', 'User saved successfully');
+
         return res.redirect('/login');
+
     } catch (error) {
         console.error('Registration unsuccessful:', error);
         req.flash('error', 'Unable to register user. Please try again later.');
@@ -65,9 +55,6 @@ const processRegistration = async (req, res) => {
     }
 };
 
-/**
- * Display all registered users.
- */
 const showAllUsers = async (req, res) => {
     let users = [];
 
@@ -84,10 +71,6 @@ const showAllUsers = async (req, res) => {
     });
 };
 
-/**
- * Display the edit account form
- * Users can edit their own account, admins can edit any account
- */
 const showEditAccountForm = async (req, res) => {
     const targetUserId = parseInt(req.params.id);
     const currentUser = req.session.user;
@@ -99,7 +82,6 @@ const showEditAccountForm = async (req, res) => {
         return res.redirect('/register/list');
     }
 
-    // Check permissions: users can edit themselves, admins can edit anyone
     const canEdit = currentUser.id === targetUserId || currentUser.roleName === 'admin';
 
     if (!canEdit) {
@@ -113,9 +95,6 @@ const showEditAccountForm = async (req, res) => {
     });
 };
 
-/**
- * Process account edit form submission
- */
 const processEditAccount = async (req, res) => {
     const errors = validationResult(req);
 
@@ -138,7 +117,6 @@ const processEditAccount = async (req, res) => {
             return res.redirect('/register/list');
         }
 
-        // Check permissions
         const canEdit = currentUser.id === targetUserId || currentUser.roleName === 'admin';
 
         if (!canEdit) {
@@ -146,17 +124,14 @@ const processEditAccount = async (req, res) => {
             return res.redirect('/register/list');
         }
 
-        // Check if new email already exists (and belongs to different user)
         const emailTaken = await emailExists(email);
         if (emailTaken && targetUser.email !== email) {
             req.flash('error', 'An account with this email already exists.');
             return res.redirect(`/register/${targetUserId}/edit`);
         }
 
-        // Update the user
         await updateUser(targetUserId, name, email);
 
-        // If user edited their own account, update session
         if (currentUser.id === targetUserId) {
             req.session.user.name = name;
             req.session.user.email = email;
@@ -171,21 +146,15 @@ const processEditAccount = async (req, res) => {
     }
 };
 
-/**
- * Process account deletion
- * Only admins can delete accounts, and they cannot delete themselves
- */
 const processDeleteAccount = async (req, res) => {
     const targetUserId = parseInt(req.params.id);
     const currentUser = req.session.user;
 
-    // Only admins can delete accounts
     if (currentUser.roleName !== 'admin') {
         req.flash('error', 'You do not have permission to delete accounts.');
         return res.redirect('/register/list');
     }
 
-    // Prevent admins from deleting their own account
     if (currentUser.id === targetUserId) {
         req.flash('error', 'You cannot delete your own account.');
         return res.redirect('/register/list');
@@ -207,34 +176,16 @@ const processDeleteAccount = async (req, res) => {
     res.redirect('/register/list');
 };
 
-/**
- * GET /register - Display the registration form
- */
 router.get('/', showRegistrationForm);
 
-/**
- * POST /register - Handle registration form submission with validation
- */
 router.post('/', registrationValidation, processRegistration);
 
-/**
- * GET /register/list - Display all registered users
- */
 router.get('/list', showAllUsers);
 
-/**
- * GET /register/:id/edit - Display edit account form
- */
 router.get('/:id/edit', requireLogin, showEditAccountForm);
 
-/**
- * POST /register/:id/edit - Process account edit
- */
 router.post('/:id/edit', requireLogin, updateAccountValidation, processEditAccount);
 
-/**
- * POST /register/:id/delete - Delete user account
- */
 router.post('/:id/delete', requireLogin, processDeleteAccount);
 
 export default router;
