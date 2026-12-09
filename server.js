@@ -1,22 +1,57 @@
-import 'dotenv/config'; 
+import express from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import routes from './src/controllers/routes.js';
 import { setupDatabase, testConnection } from './src/models/setup.js';
 import { addLocalVariables } from './src/middleware/global.js';
-import express from 'express';
+import session from 'express-session';
+import connectPgSimple from 'connect-pg-simple';
+import { startSessionCleanup } from './src/utils/session-cleanup.js';
+import flash from './src/middleware/flash.js';
+
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const PORT = process.env.PORT || 3000;
+const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || 'production';
 
 const app = express();
 
-const PORT = process.env.PORT || 3000;
+// Initialize PostgreSQL session store
+const pgSession = connectPgSimple(session);
 
-const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || 'production';
+// Configure session middleware
+app.use(session({
+    store: new pgSession({
+        conObject: {
+            connectionString: process.env.DB_URL
+        },
+        tableName: 'session',
+        createTableIfMissing: true
+    }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: NODE_ENV.includes('dev') !== true,
+        httpOnly: true,
+        maxAge: 24 * 60 * 60 * 1000
+    }
+}));
 
-app.use(express.static('public'));
+// Start automatic session cleanup
+startSessionCleanup();
+
+app.use(express.static(path.join(__dirname, 'public')));
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'src/views'));
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 app.use(addLocalVariables);
 
-app.set('views', './src/views');
-
-app.set('view engine', 'ejs');
+app.use(flash);
 
 app.use('/', routes);
 

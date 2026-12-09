@@ -352,7 +352,9 @@ COMMIT;
 -- This file accumulates changes from multiple assignments
 -- Add new tables and modifications here as you work through the course
 
--- Contact form table
+-- Contact Form Table
+-- =========================================
+
 CREATE TABLE IF NOT EXISTS contact_form (
     id SERIAL PRIMARY KEY,
     subject VARCHAR(255) NOT NULL,
@@ -360,7 +362,23 @@ CREATE TABLE IF NOT EXISTS contact_form (
     submitted TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Users table for registration system
+
+-- =========================================
+-- Roles Table
+-- =========================================
+
+CREATE TABLE IF NOT EXISTS roles (
+    id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) UNIQUE NOT NULL,
+    role_description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+-- =========================================
+-- Users Table
+-- =========================================
+
 CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -370,40 +388,51 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Roles table for role-based access control
-CREATE TABLE IF NOT EXISTS roles (
-    id SERIAL PRIMARY KEY,
-    role_name VARCHAR(50) UNIQUE NOT NULL,
-    role_description TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
 
--- Add role_id column to users table if it doesn't exist
+-- =========================================
+-- Add Role Relationship to Users
+-- =========================================
+
 DO $$
 BEGIN
     IF NOT EXISTS (
-        SELECT 1 FROM information_schema.columns 
-        WHERE table_name = 'users' AND column_name = 'role_id'
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_schema = current_schema()
+        AND table_name = 'users'
+        AND column_name = 'role_id'
     ) THEN
-        ALTER TABLE users 
+        ALTER TABLE users
         ADD COLUMN role_id INTEGER REFERENCES roles(id);
     END IF;
 END $$;
 
--- Seed roles (idempotent - safe to run multiple times)
-INSERT INTO roles (role_name, role_description) 
-VALUES 
-    ('user', 'Standard user with basic access'),
+
+-- =========================================
+-- Seed Roles
+-- =========================================
+
+INSERT INTO roles (role_name, role_description)
+VALUES
+    ('user', 'Standard customer account with basic access'),
+    ('employee', 'Dealership employee with access to employee features'),
     ('admin', 'Administrator with full system access')
 ON CONFLICT (role_name) DO NOTHING;
 
--- Set the default value of role_id to the 'user' role so new inserts without role_id are handled automatically
+
+-- =========================================
+-- Set Default Role for New Users
+-- =========================================
+
 DO $$
 DECLARE
     user_role_id INTEGER;
 BEGIN
-    SELECT id INTO user_role_id FROM roles WHERE role_name = 'user';
-    If user_role_id IS NOT NULL THEN
+    SELECT id INTO user_role_id
+    FROM roles
+    WHERE role_name = 'user';
+
+    IF user_role_id IS NOT NULL THEN
         EXECUTE format(
             'ALTER TABLE users ALTER COLUMN role_id SET DEFAULT %s',
             user_role_id
@@ -411,15 +440,48 @@ BEGIN
     END IF;
 END $$;
 
--- Update existing users without a role to default 'user' role
-DO $$
-DECLARE
-    user_role_id INTEGER;
-BEGIN
-    SELECT id INTO user_role_id FROM roles WHERE role_name = 'user';
-    IF user_role_id IS NOT NULL THEN
-        UPDATE users 
-        SET role_id = user_role_id 
-        WHERE role_id IS NULL;
-    END IF;
-END $$;
+
+-- =========================================
+-- Assign Existing Users a Default Role
+-- =========================================
+
+UPDATE users
+SET role_id = (
+    SELECT id
+    FROM roles
+    WHERE role_name = 'user'
+)
+WHERE role_id IS NULL;
+
+
+-- =========================================
+-- Ensure Admin Account Exists
+-- =========================================
+-- IMPORTANT:
+-- Replace the placeholder email and password hash
+-- with your own values before running this section.
+--
+-- The password must be a bcrypt hash, NOT plaintext.
+--
+-- This creates an administrator only if one does
+-- not already exist.
+
+INSERT INTO users (
+    name,
+    email,
+    password,
+    role_id
+)
+SELECT
+    'Dealership Administrator',
+    'admin@cardealership.com',
+    '$2b$12$bi4q.QgBjaFLpBrhl9JUSeLXQxBmaVvpL6fu8.lsP9Bc4v7c9ldaK',
+    r.id
+FROM roles r
+WHERE r.role_name = 'admin'
+AND NOT EXISTS (
+    SELECT 1
+    FROM users u
+    JOIN roles existing_role ON u.role_id = existing_role.id
+    WHERE existing_role.role_name = 'admin'
+);
