@@ -5,47 +5,8 @@ const getCar = async (identifier, identifierType = 'id') => {
 
     const query = `
         SELECT
-            c.id,
-            c.vin,
-            c.stock_number,
-            c.slug,
-            c.year,
-            c.make,
-            c.model,
-            c.trim,
-            c.condition,
-            c.vehicle_type,
-            c.body_style,
-            c.price,
-            c.original_msrp,
-            c.mileage,
-            c.exterior_color,
-            c.interior_color,
-            c.interior_material,
-            c.transmission,
-            c.drivetrain,
-            c.fuel_type,
-            c.engine,
-            c.horsepower,
-            c.torque_lb_ft,
-            c.mpg_city,
-            c.mpg_highway,
-            c.mpg_combined,
-            c.battery_range_miles,
-            c.seating_capacity,
-            c.doors,
-            c.description,
-            c.highlights,
-            c.features,
-            c.specifications,
-            c.condition_report,
-            c.warranty,
-            c.availability_status,
-            c.location,
-            c.image_urls,
-            c.created_at,
-            c.updated_at
-        FROM cars c
+            *
+        FROM cars 
         WHERE ${whereClause}
     `;
 
