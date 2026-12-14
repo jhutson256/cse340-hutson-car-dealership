@@ -19,7 +19,6 @@ const setHeadAssetsFunctionality = (res) => {
 
     res.locals.renderScripts = () => {
         return res.locals.scripts
-            // Sort by priority: higher numbers load first
             .sort((a, b) => b.priority - a.priority)
             .map(item => item.content)
             .join('\n');

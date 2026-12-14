@@ -27,16 +27,12 @@ router.use(['/contact', '/login', '/register'], (req, res, next) => {
 router.get('/', homePage);
 router.get('/cars/:carSlug', carDetailPage);
 
-// Contact form routes
 router.use('/contact', contactRoutes);
 
-// Registration routes
 router.use('/register', registrationRoutes);
 
-// Login routes (form and submission)
 router.use('/login', loginRoutes);
 
-// Authentication-related routes at root level
 router.get('/logout', processLogout);
 router.get('/dashboard', requireLogin, showDashboard);
 

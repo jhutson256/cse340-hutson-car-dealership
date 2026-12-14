@@ -23,5 +23,4 @@ const homePage = async (req, res) => {
     });
 };
 
-
 export { homePage };

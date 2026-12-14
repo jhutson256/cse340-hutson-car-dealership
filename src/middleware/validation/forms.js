@@ -12,7 +12,6 @@ const contactValidation = [
         .isLength({ min: 10, max: 2000 })
         .withMessage('Message must be between 10 and 2000 characters')
         .custom((value) => {
-            // Check for spam patterns (excessive repetition)
             const words = value.split(/\s+/);
             const uniqueWords = new Set(words);
             if (words.length > 20 && uniqueWords.size / words.length < 0.3) {
