@@ -24,4 +24,20 @@ const requireRole = (roleName) => {
     };
 };
 
-export { requireLogin, requireRole };
+const requireEmployee = (req, res, next) => {
+    if (!req.session || !req.session.user) {
+        req.flash('error', 'You must be logged in.');
+        return res.redirect('/login');
+    }
+
+    const role = req.session.user.roleName;
+
+    if (role !== 'employee' && role !== 'admin') {
+        req.flash('error', 'You do not have permission to access this page.');
+        return res.redirect('/');
+    }
+
+    next();
+};
+
+export { requireLogin, requireRole, requireEmployee };

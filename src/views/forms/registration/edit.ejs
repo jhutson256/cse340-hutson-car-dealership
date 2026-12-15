@@ -14,8 +14,33 @@
             <input type="email" id="email" name="email" value="<%= user.email %>" required>
         </div>
 
+        <% if (currentUser.roleName === 'admin') { %>
+            <div>
+                <label for="role">Role:</label>
+
+                <select id="role" name="role">
+                    <option value="user" <%= user.roleName === 'user' ? 'selected' : '' %>>
+                        User
+                    </option>
+
+                    <option value="employee" <%= user.roleName === 'employee' ? 'selected' : '' %>>
+                        Employee
+                    </option>
+
+                    <option value="admin" <%= user.roleName === 'admin' ? 'selected' : '' %>>
+                        Admin
+                    </option>
+                </select>
+            </div>
+        <% } %>
+
         <button type="submit">Update Account</button>
-        <a href="/register/list">Cancel</a>
+
+        <a href="<%= currentUser.roleName === 'admin'
+            ? '/register/list'
+            : '/dashboard' %>">
+            Cancel
+        </a>
     </form>
 </main>
 
