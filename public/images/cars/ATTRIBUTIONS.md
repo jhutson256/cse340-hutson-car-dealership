@@ -1,0 +1,27 @@
+# Vehicle image attributions
+
+These images were downloaded from Wikimedia Commons. Wikimedia Commons only hosts public-domain or freely licensed media; each source page below contains the applicable license and attribution requirements.
+
+- `2022-toyota-camry-se-1.jpg`, `2018-toyota-camry-xle-1.jpg`: [2018 Toyota Camry](https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_(ASV70R)_Ascent_sedan_(2018-08-27)_01.jpg)
+- `2021-toyota-rav4-xle-1.jpg`: [2024 Toyota RAV4](https://commons.wikimedia.org/wiki/File:2024_Toyota_RAV4_Prime_XSE_Premium_in_Silver_Sky_with_Midnight_Black_roof,_front_left.jpg)
+- `2019-ford-fusion-se-1.jpg`: [Ford Fusion](https://commons.wikimedia.org/wiki/File:Ford_Fusion_170924.jpg)
+- `2015-hyundai-sonata-sport-1.jpg`: [Hyundai Sonata](https://commons.wikimedia.org/wiki/File:2024_Hyundai_Sonata_SEL,_front_right.jpg)
+- `2015-jeep-grand-cherokee-limited-1.jpg`: [Jeep Grand Cherokee](https://commons.wikimedia.org/wiki/File:2022_Jeep_Grand_Cherokee_Summit_Reserve_4x4_in_Bright_White,_Front_Left,_01-16-2022.jpg)
+- `2018-honda-cr-v-ex-1.jpg`: [Honda CR-V](https://commons.wikimedia.org/wiki/File:Honda_CR-V_e-HEV_Elegance_AWD_(VI)_%E2%80%93_f_14072024.jpg)
+- `2018-chevrolet-equinox-lt-1.jpg`: [Chevrolet Equinox](https://commons.wikimedia.org/wiki/File:Chevrolet_Equinox_LT_(III,_Facelift)_%E2%80%93_f_05102022.jpg)
+- `2018-nissan-altima-25-sv-1.jpg`: [Nissan Altima](https://commons.wikimedia.org/wiki/File:2024_Nissan_Altima_SR,_front_left,_05-05-2025.jpg)
+- `2017-ford-escape-se-1.jpg`: [Ford Escape](https://commons.wikimedia.org/wiki/File:2021_Ford_Escape_Hybrid_SEL_AWD_in_Oxford_White,_front_left.jpg)
+- `2019-tesla-model-3-1.jpg`: [Tesla Model 3](https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023)_Autofr%C3%BChling_Ulm_IMG_9282.jpg)
+- `2020-chevrolet-malibu-lt-1.jpg`: [Chevrolet Malibu](https://commons.wikimedia.org/wiki/File:Chevrolet_Malibu_LT_(IX,_Facelift)_%E2%80%93_f_02112024.jpg)
+- `2019-mazda-mazda3-select-1.jpg`: [Mazda3](https://commons.wikimedia.org/wiki/File:Mazda3_SKYACTIV-G.jpg)
+- `2018-toyota-corolla-le-1.jpg`: [Toyota Corolla](https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Hybrid_(E210)_IMG_4338.jpg)
+- `2017-ford-explorer-xlt-1.jpg`: [Ford Explorer](https://commons.wikimedia.org/wiki/File:Ford_Explorer_(sixth_generation)_IMG_6063.jpg)
+- `2016-bmw-328i-xdrive-1.jpg`: [BMW 3 Series](https://commons.wikimedia.org/wiki/File:BMW_G20_(2022)_IMG_7316_(2).jpg)
+- `2019-ram-1500-big-horn-1.jpg`: [Ram 1500](https://commons.wikimedia.org/wiki/File:2017_Ram_1500_Express_Crew_Cab,_front_left,_09-02-2022.jpg)
+- `2018-chevrolet-tahoe-lt-1.jpg`: [Chevrolet Tahoe](https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Tahoe_RST,_front_3.7.22.jpg)
+- `2017-volkswagen-jetta-se-1.jpg`: [Volkswagen Jetta](https://commons.wikimedia.org/wiki/File:2025_Volkswagen_Jetta_SEL,_front_3.28.25.jpg)
+- `2018-subaru-outback-premium-1.jpg`: [Subaru Outback](https://commons.wikimedia.org/wiki/File:2026_Subaru_Outback_Wilderness,_front_left,_05-24-2026.jpg)
+- `2018-ford-f150-xlt-1.jpg`: [Ford F-150](https://commons.wikimedia.org/wiki/File:2018_Ford_F-150_XLT_Crew_Cab,_front_11.10.19.jpg)
+- `2018-hyundai-tucson-sel-1.jpg`: [Hyundai Tucson](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_(IV)_%E2%80%93_f_05072025.jpg)
+- `2019-nissan-leaf-sv-plus-1.jpg`: [Nissan Leaf](https://commons.wikimedia.org/wiki/File:Nissan_Leaf_(ZE2)_autoMOBIL_T%C3%BCbingen_2025_DSC_2752.jpg)
+- `2019-dodge-charger-sxt-1.jpg`: [Dodge Charger](https://commons.wikimedia.org/wiki/File:1969_Dodge_Charger_R-T,_front_right_(2022_Ellwood_City_Fall_Fest_%26_Car_Cruise).jpg)
