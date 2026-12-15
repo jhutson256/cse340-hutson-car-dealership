@@ -1,0 +1,143 @@
+<%- include('../../partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+
+    <form method="POST" action="/cars/add" class="vehicle-form">
+        <label for="vin">VIN</label>
+        <input type="text" id="vin" name="vin" required>
+
+        <label for="stockNumber">Stock Number</label>
+        <input type="text" id="stockNumber" name="stockNumber" required>
+
+        <label for="slug">Slug</label>
+        <input type="text" id="slug" name="slug" required>
+
+        <label for="year">Year</label>
+        <input type="number" id="year" name="year" required>
+
+        <label for="make">Make</label>
+        <input type="text" id="make" name="make" required>
+
+        <label for="model">Model</label>
+        <input type="text" id="model" name="model" required>
+
+        <label for="trim">Trim</label>
+        <input type="text" id="trim" name="trim">
+
+        <label for="condition">Condition</label>
+        <select id="condition" name="condition" required>
+            <option value="New">New</option>
+            <option value="Used">Used</option>
+            <option value="Certified Pre-Owned">Certified Pre-Owned</option>
+        </select>
+
+        <label for="vehicleType">Vehicle Type</label>
+        <input type="text" id="vehicleType" name="vehicleType" required>
+
+        <label for="bodyStyle">Body Style</label>
+        <input type="text" id="bodyStyle" name="bodyStyle" required>
+
+        <label for="price">Price</label>
+        <input type="number" id="price" name="price" min="0" step="0.01" required>
+
+        <label for="originalMsrp">Original MSRP</label>
+        <input type="number" id="originalMsrp" name="originalMsrp" min="0" step="0.01">
+
+        <label for="mileage">Mileage</label>
+        <input type="number" id="mileage" name="mileage" min="0" required>
+
+        <label for="exteriorColor">Exterior Color</label>
+        <input type="text" id="exteriorColor" name="exteriorColor">
+
+        <label for="interiorColor">Interior Color</label>
+        <input type="text" id="interiorColor" name="interiorColor">
+
+        <label for="interiorMaterial">Interior Material</label>
+        <input type="text" id="interiorMaterial" name="interiorMaterial">
+
+        <label for="transmission">Transmission</label>
+        <input type="text" id="transmission" name="transmission">
+
+        <label for="drivetrain">Drivetrain</label>
+        <input type="text" id="drivetrain" name="drivetrain">
+
+        <label for="fuelType">Fuel Type</label>
+        <input type="text" id="fuelType" name="fuelType">
+
+        <label for="engine">Engine</label>
+        <input type="text" id="engine" name="engine">
+
+        <label for="horsepower">Horsepower</label>
+        <input type="number" id="horsepower" name="horsepower">
+
+        <label for="torqueLbFt">Torque</label>
+        <input type="number" id="torqueLbFt" name="torqueLbFt">
+
+        <label for="mpgCity">City MPG</label>
+        <input type="number" id="mpgCity" name="mpgCity" step="0.1">
+
+        <label for="mpgHighway">Highway MPG</label>
+        <input type="number" id="mpgHighway" name="mpgHighway" step="0.1">
+
+        <label for="mpgCombined">Combined MPG</label>
+        <input type="number" id="mpgCombined" name="mpgCombined" step="0.1">
+
+        <label for="batteryRangeMiles">Battery Range</label>
+        <input type="number" id="batteryRangeMiles" name="batteryRangeMiles">
+
+        <label for="seatingCapacity">Seating Capacity</label>
+        <input type="number" id="seatingCapacity" name="seatingCapacity">
+
+        <label for="doors">Doors</label>
+        <input type="number" id="doors" name="doors">
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" required></textarea>
+
+        <label for="highlights">
+            Highlights
+            <small>Separate items with commas</small>
+        </label>
+        <textarea id="highlights" name="highlights"></textarea>
+
+        <label for="features">
+            Features
+            <small>Enter valid JSON</small>
+        </label>
+        <textarea id="features" name="features">{}</textarea>
+
+        <label for="specifications">
+            Specifications
+            <small>Enter valid JSON</small>
+        </label>
+        <textarea id="specifications" name="specifications">{}</textarea>
+
+        <label for="conditionReport">Condition Report</label>
+        <textarea id="conditionReport" name="conditionReport"></textarea>
+
+        <label for="warranty">Warranty</label>
+        <textarea id="warranty" name="warranty"></textarea>
+
+        <label for="availabilityStatus">Availability</label>
+        <select id="availabilityStatus" name="availabilityStatus">
+            <option value="Available">Available</option>
+            <option value="Pending">Pending</option>
+            <option value="Sold">Sold</option>
+        </select>
+
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location">
+
+        <label for="imageUrls">
+            Image URLs
+            <small>Separate URLs with commas</small>
+        </label>
+        <textarea id="imageUrls" name="imageUrls"></textarea>
+
+        <button type="submit">Add Vehicle</button>
+        <a href="/">Cancel</a>
+    </form>
+</main>
+
+<%- include('../../partials/footer') %>

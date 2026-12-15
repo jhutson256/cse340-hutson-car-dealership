@@ -198,7 +198,7 @@
 .back-to-inventory a {
     display: inline-block;
     background-color: var(--clr-accent-600);
-    color: var(--clr-white);
+    color: white;
     text-decoration: none;
     font-weight: 600;
     padding: 0.85rem 1.5rem;

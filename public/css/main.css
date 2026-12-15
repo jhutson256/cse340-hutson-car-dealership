@@ -337,6 +337,58 @@ main {
   }
 }
 
+/* Employee Vehicle Actions */
+
+.employee-car-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.employee-car-actions a,
+.employee-car-actions button {
+    flex: 1;
+    padding: 0.65rem 0.75rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.employee-car-actions a {
+    background-color: var(--clr-primary-800);
+    color: white;
+}
+
+.employee-car-actions a:hover {
+    background-color: var(--clr-primary-700);
+}
+
+.employee-car-actions form {
+    display: flex;
+    flex: 1;
+}
+
+.employee-car-actions button {
+    width: 100%;
+    background-color: #dc2626;
+    color: white;
+}
+
+.employee-car-actions button:hover {
+    background-color: #b91c1c;
+}
+
+@media (max-width: 500px) {
+    .employee-car-actions {
+        flex-direction: column;
+    }
+}
+
 /* ==========================================================================
    6. FOOTER
    ========================================================================== */

@@ -6,7 +6,7 @@ const getCar = async (identifier, identifierType = 'id') => {
     const query = `
         SELECT
             *
-        FROM cars 
+        FROM cars c
         WHERE ${whereClause}
     `;
 
@@ -179,9 +179,130 @@ const getCarById = (carId) => getCar(carId, 'id');
 
 const getCarBySlug = (carSlug) => getCar(carSlug, 'slug');
 
+const addCar = async (car) => {
+    const query = `
+        INSERT INTO cars (
+            vin,
+            stock_number,
+            slug,
+            year,
+            make,
+            model,
+            trim,
+            condition,
+            vehicle_type,
+            body_style,
+            price,
+            original_msrp,
+            mileage,
+            exterior_color,
+            interior_color,
+            interior_material,
+            transmission,
+            drivetrain,
+            fuel_type,
+            engine,
+            horsepower,
+            torque_lb_ft,
+            mpg_city,
+            mpg_highway,
+            mpg_combined,
+            battery_range_miles,
+            seating_capacity,
+            doors,
+            description,
+            highlights,
+            features,
+            specifications,
+            condition_report,
+            warranty,
+            availability_status,
+            location,
+            image_urls
+        )
+        VALUES (
+            $1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
+            $11, $12, $13, $14, $15, $16, $17, $18, $19, $20,
+            $21, $22, $23, $24, $25, $26, $27, $28, $29, $30,
+            $31, $32, $33, $34, $35, $36, $37
+        )
+        RETURNING *
+    `;
+
+    const values = [
+        car.vin,
+        car.stockNumber,
+        car.slug,
+        car.year,
+        car.make,
+        car.model,
+        car.trim,
+        car.condition,
+        car.vehicleType,
+        car.bodyStyle,
+        car.price,
+        car.originalMsrp,
+        car.mileage,
+        car.exteriorColor,
+        car.interiorColor,
+        car.interiorMaterial,
+        car.transmission,
+        car.drivetrain,
+        car.fuelType,
+        car.engine,
+        car.horsepower,
+        car.torqueLbFt,
+        car.mpgCity,
+        car.mpgHighway,
+        car.mpgCombined,
+        car.batteryRangeMiles,
+        car.seatingCapacity,
+        car.doors,
+        car.description,
+        car.highlights,
+        car.features,
+        car.specifications,
+        car.conditionReport,
+        car.warranty,
+        car.availabilityStatus,
+        car.location,
+        car.imageUrls
+    ];
+
+    const result = await db.query(query, values);
+    return result.rows[0];
+};
+
+const updateCarPrice = async (carId, price) => {
+    const query = `
+        UPDATE cars
+        SET price = $1,
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = $2
+        RETURNING *
+    `;
+
+    const result = await db.query(query, [price, carId]);
+    return result.rows[0] || null;
+};
+
+const deleteCar = async (carId) => {
+    const query = `
+        DELETE FROM cars
+        WHERE id = $1
+        RETURNING id
+    `;
+
+    const result = await db.query(query, [carId]);
+    return result.rows[0] || null;
+};
+
 export {
     getCarById,
     getCarBySlug,
     getSortedCars,
-    getCarsByCondition
+    getCarsByCondition,
+    addCar,
+    updateCarPrice,
+    deleteCar
 };

@@ -77,6 +77,25 @@
                             <span><%= car.fuelType %></span>
                         </div>
                         <a href="/cars/<%= car.slug %>" class="car-card__btn">View Details</a>
+                        <% if (
+                            currentUser &&
+                            (currentUser.roleName === 'employee' ||
+                            currentUser.roleName === 'admin')
+                        ) { %>
+
+                            <div class="employee-car-actions">
+                                <a href="/cars/<%= car.id %>/edit">
+                                    Edit Price
+                                </a>
+
+                                <form method="POST" action="/cars/<%= car.id %>/delete">
+                                    <button type="submit"
+                                        onclick="return confirm('Delete this vehicle?')">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        <% } %>
                     </div>
                 </article>
             </div>
