@@ -9,7 +9,7 @@ import {
     updateUser,
     deleteUser
 } from '../../models/forms/registration.js';
-import { requireLogin } from '../../middleware/auth.js';
+import { requireLogin, requireRole } from '../../middleware/auth.js';
 import { registrationValidation, updateAccountValidation } from '../../middleware/validation/forms.js';
 
 const router = Router();
@@ -91,7 +91,8 @@ const showEditAccountForm = async (req, res) => {
 
     res.render('forms/registration/edit', {
         title: 'Edit Account',
-        user: targetUser
+        user: targetUser,
+        currentUser
     });
 };
 
@@ -107,7 +108,7 @@ const processEditAccount = async (req, res) => {
 
     const targetUserId = parseInt(req.params.id);
     const currentUser = req.session.user;
-    const { name, email } = req.body;
+    const { name, email, role } = req.body;
 
     try {
         const targetUser = await getUserById(targetUserId);
@@ -130,15 +131,29 @@ const processEditAccount = async (req, res) => {
             return res.redirect(`/register/${targetUserId}/edit`);
         }
 
-        await updateUser(targetUserId, name, email);
+        const roleName =
+            currentUser.roleName === 'admin' && role
+                ? role
+                : null;
+
+        await updateUser(targetUserId, name, email, roleName);
 
         if (currentUser.id === targetUserId) {
             req.session.user.name = name;
             req.session.user.email = email;
         }
 
+        if (currentUser.id === targetUserId && roleName) {
+            req.session.user.roleName = roleName;
+        }
+
         req.flash('success', 'Account updated successfully.');
-        res.redirect('/register/list');
+        const redirectPath =
+            currentUser.id === targetUserId
+                ? '/dashboard'
+                : '/register/list';
+
+        res.redirect(redirectPath);
     } catch (error) {
         console.error('Error updating account:', error);
         req.flash('error', 'An error occurred while updating the account.');
@@ -180,12 +195,12 @@ router.get('/', showRegistrationForm);
 
 router.post('/', registrationValidation, processRegistration);
 
-router.get('/list', showAllUsers);
+router.get('/list', requireRole('admin'), showAllUsers);
 
 router.get('/:id/edit', requireLogin, showEditAccountForm);
 
 router.post('/:id/edit', requireLogin, updateAccountValidation, processEditAccount);
 
-router.post('/:id/delete', requireLogin, processDeleteAccount);
+router.post('/:id/delete', requireRole('admin'), processDeleteAccount);
 
 export default router;

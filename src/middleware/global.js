@@ -31,6 +31,8 @@ const addLocalVariables = (req, res, next) => {
 
     res.locals.queryParams = { ...req.query };
 
+    res.locals.currentUser = req.session?.user || null;
+
     setHeadAssetsFunctionality(res)
 
     res.locals.isLoggedIn = false;

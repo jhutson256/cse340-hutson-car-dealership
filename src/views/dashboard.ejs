@@ -31,6 +31,10 @@
                 <span class="label">Created At:</span>
                 <span class="value"><%= new Date(user.created_at).toLocaleDateString() %></span>
             </div>
+
+            <a href="/register/<%= user.id %>/edit">
+                Edit Account
+            </a>
         </div>
 
         <div class="session-debug">
