@@ -409,6 +409,95 @@ main:has(.users-list) > h1 {
     text-align: center;
 }
 
+/* Vehicle Forms */
+
+main:has(.vehicle-form) {
+    width: min(100% - 2rem, 700px);
+    margin: 3rem auto;
+}
+
+.vehicle-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 2rem;
+    background-color: #fff;
+    border: 1px solid var(--clr-neutral-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.vehicle-form label {
+    margin-top: 0.5rem;
+    color: var(--clr-primary-900);
+    font-weight: 600;
+    font-size: var(--fs-sm);
+}
+
+.vehicle-form input,
+.vehicle-form select,
+.vehicle-form textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--clr-neutral-200);
+    border-radius: var(--radius-sm);
+    background-color: white;
+    color: var(--clr-primary-900);
+    font: inherit;
+}
+
+.vehicle-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.vehicle-form input:focus,
+.vehicle-form select:focus,
+.vehicle-form textarea:focus {
+    outline: none;
+    border-color: var(--clr-accent-600);
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15);
+}
+
+.vehicle-form button {
+    margin-top: 1rem;
+    padding: 0.85rem 1.25rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--clr-accent-600);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.vehicle-form button:hover {
+    background-color: var(--clr-accent-hover);
+}
+
+.vehicle-form a {
+    color: var(--clr-accent-600);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.vehicle-form a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    main:has(.vehicle-form) {
+        width: min(100% - 1.5rem, 700px);
+        margin: 1.5rem auto;
+    }
+
+    .vehicle-form {
+        padding: 1.25rem;
+    }
+}
+
 
 /* =========================================
    Responsive Design
@@ -440,3 +529,4 @@ main:has(.users-list) > h1 {
         padding: 1.25rem;
     }
 }
+

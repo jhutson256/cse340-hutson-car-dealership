@@ -32,10 +32,18 @@
                 <span class="value"><%= new Date(user.created_at).toLocaleDateString() %></span>
             </div>
 
-            <a href="/register/<%= user.id %>/edit">
+            <a href="/register/<%= user.id %>/edit" class="dashboard-button dashboard-button--secondary">
                 Edit Account
             </a>
         </div>
+        <% if (
+            user.roleName === 'employee' ||
+            user.roleName === 'admin'
+        ) { %>
+            <a href="/cars/add" class="dashboard-button">
+                Add Vehicle
+            </a>
+        <% } %>
 
         <div class="session-debug">
             <h3>Session Information (For Learning Purposes)</h3>
